@@ -43,4 +43,6 @@ return [
     'send_message' => 'メッセージを送る（正会員申請、登録など）',
     'send_message_hint' => 'メッセージを送るプレミアム会員を選んでください。',
     'no_premium' => 'プレミアム会員はまだいません。',
+    // Membre général : liste des lots seulement, pas de fiche.
+    'detail_reserved' => '商品の詳細は正会員とプレミアム会員のみ閲覧できます。ページ下部のプレミアム会員に正会員の申請をしてください。',
 ];

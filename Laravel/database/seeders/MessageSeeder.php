@@ -2,13 +2,13 @@
 
 namespace Database\Seeders;
 
-use App\Modules\Message\Models\Enums\MessageType;
-use App\Modules\Message\Models\Message;
-use App\Modules\Product\Actions\NotifyAward\NotifyAwardAction;
-use App\Modules\Product\Actions\NotifyAward\NotifyAwardInput;
-use App\Modules\Product\Models\Enums\ProductStatus;
-use App\Modules\Product\Models\Product;
-use App\Modules\User\_UserAuth\Models\UserAuth;
+use App\Domain\Message\Models\Enums\MessageType;
+use App\Domain\Message\Models\Message;
+use App\Domain\Product\Actions\NotifyAward\NotifyAwardAction;
+use App\Domain\Product\Actions\NotifyAward\NotifyAwardInput;
+use App\Domain\Product\Models\Enums\ProductStatus;
+use App\Domain\Product\Models\Product;
+use App\Domain\User\_UserAuth\Models\UserAuth;
 use Illuminate\Database\Seeder;
 
 /**

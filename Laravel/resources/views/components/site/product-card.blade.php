@@ -1,10 +1,12 @@
-@props(['product', 'index' => 0])
+@props(['product', 'index' => 0, 'link' => true])
 {{--
     Carte résumée d'un lot : photo 1, nom, temps restant, taille (description 1), nb d'enchérisseurs.
     Le prix d'une enchère n'est JAMAIS affiché sur la carte (ni écrit dans le HTML) : il est remplacé par
     le composant site.secret-price (étiquette floutée décorative + cactus gardien).
     Nb d'enchérisseurs : absent du tableau (ProductCardViewModel) avant les 48 h précédant la clôture.
     Lot SOLD : plus aucune information sauf le numéro de produit, mention SOLD en rouge et gras.
+    Toute la carte (<article> dans un <a>) mène à l'écran de détail du lot (site.product.show).
+    Pas de lien pour un lot SOLD, ni quand $link est faux (membre général : liste seulement, pas de fiche).
 --}}
 @php
     $p = $product;
@@ -21,7 +23,12 @@
         <p class="text-3xl font-extrabold tracking-[0.15em] text-red-600">SOLD</p>
     </article>
 @else
-<article {{ $attributes->merge(['class' => 'group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-stone-900/5 transition hover:shadow-md']) }}>
+@if ($link)
+<a href="{{ route('site.product.show', $p['id']) }}" {{ $attributes->merge(['class' => 'group flex rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2']) }}>
+@else
+<div {{ $attributes->merge(['class' => 'group flex rounded-2xl']) }}>
+@endif
+<article @class(['flex w-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-stone-900/5 transition', 'group-hover:shadow-md' => $link])>
     <div class="relative aspect-square overflow-hidden bg-stone-100">
         @if (! empty($p['photo_1']))
             <img src="{{ $p['photo_1'] }}" alt="{{ $p['nom'] }}" loading="lazy" decoding="async"
@@ -60,4 +67,9 @@
             </div>
     </div>
 </article>
+@if ($link)
+</a>
+@else
+</div>
+@endif
 @endif

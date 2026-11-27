@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Modules\User\_UserAuth\Models\UserAuth;
-use App\Modules\User\_UserGrad\Models\Grade;
-use App\Modules\User\_UserGrad\Models\UserGrade;
-use App\Modules\User\_UserProfil\Models\UserPreference;
-use App\Modules\User\_UserProfil\Models\UserProfile;
+use App\Domain\User\_UserAuth\Models\UserAuth;
+use App\Domain\User\_UserGrad\Models\Grade;
+use App\Domain\User\_UserGrad\Models\UserGrade;
+use App\Domain\User\_UserProfil\Models\UserPreference;
+use App\Domain\User\_UserProfil\Models\UserProfile;
 use Illuminate\Database\Seeder;
 
 /**

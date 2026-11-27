@@ -43,4 +43,6 @@ return [
     'send_message' => 'Send a message (regular membership request, registration, etc.)',
     'send_message_hint' => 'Pick a premium member to write to.',
     'no_premium' => 'No premium members yet.',
+    // Membre général : liste des lots seulement, pas de fiche.
+    'detail_reserved' => 'Lot details are reserved for regular and premium members. To access them, ask a premium member for regular membership (list at the bottom of the page).',
 ];

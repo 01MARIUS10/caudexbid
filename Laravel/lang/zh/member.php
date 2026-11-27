@@ -43,4 +43,6 @@ return [
     'send_message' => '发送消息（申请正式会员、注册等）',
     'send_message_hint' => '选择一位高级会员发送消息。',
     'no_premium' => '暂无高级会员。',
+    // Membre général : liste des lots seulement, pas de fiche.
+    'detail_reserved' => '拍品详情仅对正式会员和高级会员开放。请向页面底部的高级会员申请成为正式会员。',
 ];

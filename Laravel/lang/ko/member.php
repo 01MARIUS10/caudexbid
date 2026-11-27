@@ -43,4 +43,6 @@ return [
     'send_message' => '쪽지 보내기 (정회원 신청, 등록 등)',
     'send_message_hint' => '쪽지를 보낼 프리미엄 회원을 선택하세요.',
     'no_premium' => '프리미엄 회원이 아직 없습니다.',
+    // Membre général : liste des lots seulement, pas de fiche.
+    'detail_reserved' => '상품 상세 정보는 정회원과 프리미엄 회원만 볼 수 있습니다. 페이지 하단의 프리미엄 회원에게 정회원 신청을 해 주세요.',
 ];

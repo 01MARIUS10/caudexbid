@@ -863,10 +863,33 @@ paths:
                     items: { $ref: '#/components/schemas/User' }
         '401': { $ref: '#/components/responses/Unauthenticated' }
 
+  /messages/recipients:
+    get:
+      tags: [Messages]
+      summary: Destinataires possibles
+      description: >
+        Membres à qui le membre connecté peut écrire : membre général (G) et membre régulier (M) → les membres
+        premium ; membre premium (P) et administrateur (A) → tous les membres. Jamais soi-même.
+      responses:
+        '200':
+          description: Destinataires
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/User' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+
   /messages:
     post:
       tags: [Messages]
       summary: Envoyer un message
+      description: >
+        G et M n'écrivent qu'aux membres premium (sinon 403) ; P et A à tous les membres.
+        Le type « regular_member_request » est réservé à un membre général écrivant à un premium.
       requestBody:
         required: true
         content:
@@ -888,6 +911,7 @@ paths:
                 properties:
                   data: { $ref: '#/components/schemas/Message' }
         '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '422': { $ref: '#/components/responses/ValidationError' }
 
   /messages/{message}/read:

@@ -4,7 +4,7 @@
         {{ __('home.language') }}
     </p>
     <div class="flex flex-wrap gap-1 rounded-xl bg-stone-100 p-1">
-        @foreach (\App\Middleware\SetLocale::LOCALES as $code => $label)
+        @foreach (\App\Http\Middleware\SetLocale::LOCALES as $code => $label)
             <a href="{{ route('site.locale', $code) }}" lang="{{ $code }}" hreflang="{{ $code }}"
                @if (app()->getLocale() === $code) aria-current="true" @endif
                @class([

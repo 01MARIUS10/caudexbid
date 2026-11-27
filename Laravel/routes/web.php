@@ -6,13 +6,13 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Les trois points d'entrée : un dossier de routes chacun
 |--------------------------------------------------------------------------
-| _Site        site public + connexion commune (/login, /logout)
-| _Backoffice  back office (/backoffice, noms « bo. »)
-| _Api         API JSON (/api) : middleware « api » (sans session ni CSRF) à la place du groupe « web »
+| Http/Site        site public + connexion commune (/login, /logout)
+| Http/Backoffice  back office (/backoffice, noms « bo. »)
+| Http/Api         API JSON (/api) : middleware « api » (sans session ni CSRF) à la place du groupe « web »
 */
-Route::name('site.')->group(app_path('_Site/route.php'));
-Route::prefix('backoffice')->name('bo.')->middleware(\App\Middleware\SetLocale::ALIAS)->group(app_path('_Backoffice/route.php'));
-Route::prefix('api')->name('api.')->middleware('api')->withoutMiddleware('web')->group(app_path('_Api/route.php'));
+Route::name('site.')->group(app_path('Http/Site/route.php'));
+Route::prefix('backoffice')->name('bo.')->middleware(\App\Http\Middleware\SetLocale::ALIAS)->group(app_path('Http/Backoffice/route.php'));
+Route::prefix('api')->name('api.')->middleware('api')->withoutMiddleware('web')->group(app_path('Http/Api/route.php'));
 
 /*
 |--------------------------------------------------------------------------

@@ -18,7 +18,18 @@
         'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
         'doc' => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>',
     ];
-    $nav = [
+    // Back office premium (routes « bo.premium.* », grade P) : enchères en lecture seule et membres.
+    $premiumArea = request()->routeIs('bo.premium.*');
+    $nav = $premiumArea ? [
+        ['label' => 'Enchères', 'icon' => 'gavel', 'items' => [
+            ['label' => 'Sessions des enchères', 'route' => 'bo.premium.sessions.index', 'active' => 'bo.premium.sessions.*'],
+            ['label' => 'Lots', 'route' => 'bo.premium.products.index', 'active' => 'bo.premium.products.*'],
+            ['label' => 'Historique des enchères', 'route' => 'bo.premium.bids.index', 'active' => 'bo.premium.bids.*'],
+        ]],
+        ['label' => 'Membres', 'icon' => 'users', 'items' => [
+            ['label' => 'Liste des membres', 'route' => 'bo.premium.members.index', 'active' => 'bo.premium.members.*'],
+        ]],
+    ] : [
         ['label' => 'Tableau de bord', 'route' => 'bo.dashboard', 'active' => 'bo.dashboard', 'icon' => 'home'],
         ['label' => 'Enchères', 'icon' => 'gavel', 'items' => [
             ['label' => 'Sessions des enchères', 'route' => 'bo.sessions.index', 'active' => 'bo.sessions.*'],
@@ -41,11 +52,11 @@
 @endphp
 <div class="flex min-h-screen">
     <aside class="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-stone-200 bg-white md:flex print:hidden">
-        <a href="{{ route('bo.dashboard') }}" class="flex items-center gap-2 px-5 py-5">
+        <a href="{{ route($premiumArea ? 'bo.premium.home' : 'bo.dashboard') }}" class="flex items-center gap-2 px-5 py-5">
             <span class="flex size-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">cb</span>
             <span class="leading-tight">
                 <span class="block text-sm font-semibold text-stone-900">caudexbid</span>
-                <span class="block text-xs text-stone-500">Back office</span>
+                <span class="block text-xs text-stone-500">{{ $premiumArea ? 'Back office premium' : 'Back office' }}</span>
             </span>
         </a>
         <nav class="flex-1 space-y-0.5 overflow-y-auto px-3 pb-3">
@@ -85,16 +96,26 @@
                 @endif
             @endforeach
         </nav>
-        <x-site.locale-switch class="px-3 pb-3" />
-        <form method="POST" action="{{ route('bo.auctions.close') }}" class="px-3 pb-2">
-            @csrf
-            <button class="w-full rounded-lg border border-dashed border-stone-300 px-3 py-2 text-xs text-stone-500 hover:border-brand-600 hover:text-brand-700">
-                Lancer la clôture des enchères
-            </button>
-        </form>
+        {{-- Retour au site public : toujours visible dans la colonne de gauche. --}}
+        <div class="px-3 pb-3">
+            <a href="{{ route('site.home') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-stone-600 ring-1 ring-stone-200 transition hover:bg-stone-50 hover:text-stone-900">
+                <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                Revenir sur le site
+            </a>
+        </div>
+        @unless ($premiumArea)
+            <form method="POST" action="{{ route('bo.auctions.close') }}" class="px-3 pb-2">
+                @csrf
+                <button class="w-full rounded-lg border border-dashed border-stone-300 px-3 py-2 text-xs text-stone-500 hover:border-brand-600 hover:text-brand-700">
+                    Lancer la clôture des enchères
+                </button>
+            </form>
+        @endunless
         <div class="border-t border-stone-100 px-5 py-4 text-xs text-stone-500">
             Heure KST : {{ now()->tz(config('caudexbid.display_timezone'))->format('d/m H:i') }}
         </div>
+        {{-- Langue : tout en bas de la colonne de gauche. --}}
+        <x-site.locale-switch class="border-t border-stone-100 px-3 py-3" />
     </aside>
 
     <div class="flex min-w-0 flex-1 flex-col">
@@ -109,7 +130,6 @@
                 <span class="flex items-center gap-2 text-stone-600">
                     {{ $authUser['identifiant'] }} <x-bo.grade :code="$authUser['grade_code']" />
                 </span>
-                <a href="{{ route('site.home') }}" class="text-stone-500 hover:text-stone-900">Voir le site</a>
                 <form method="POST" action="{{ route('site.logout') }}">
                     @csrf
                     <button class="text-stone-500 hover:text-stone-900">Déconnexion</button>

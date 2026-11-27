@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Modules\Product\Models\Enums\AuctionSessionStatus;
-use App\Modules\Product\Models\ProductAuctionSession;
+use App\Domain\Product\Models\Enums\AuctionSessionStatus;
+use App\Domain\Product\Models\ProductAuctionSession;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 

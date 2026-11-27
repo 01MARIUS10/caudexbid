@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Modules\User\_UserGrad\Models\Grade;
+use App\Domain\User\_UserGrad\Models\Grade;
 use Illuminate\Database\Seeder;
 
 /**

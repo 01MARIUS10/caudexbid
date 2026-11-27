@@ -1,6 +1,6 @@
 <?php
 
-use App\Modules\User\_UserAuth\Models\UserAuth;
+use App\Domain\User\_UserAuth\Models\UserAuth;
 
 return [
 

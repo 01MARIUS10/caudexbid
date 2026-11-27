@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Modules\Product\Models\Enums\ProductStatus;
-use App\Modules\Product\Models\Product;
-use App\Modules\Product\_ProductBid\Actions\PlaceBid\PlaceBidAction;
-use App\Modules\Product\_ProductBid\Actions\PlaceBid\PlaceBidInput;
-use App\Modules\User\_UserAuth\Models\UserAuth;
+use App\Domain\Product\Models\Enums\ProductStatus;
+use App\Domain\Product\Models\Product;
+use App\Domain\Product\_ProductBid\Actions\PlaceBid\PlaceBidAction;
+use App\Domain\Product\_ProductBid\Actions\PlaceBid\PlaceBidInput;
+use App\Domain\User\_UserAuth\Models\UserAuth;
 use Illuminate\Database\Seeder;
 
 /**

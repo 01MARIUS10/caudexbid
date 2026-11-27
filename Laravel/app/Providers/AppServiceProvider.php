@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Modules\User\_UserAuth\ViewModels\BackOffice\MemberBoViewModel;
+use App\Http\Backoffice\Admin\_Shared\MemberBoViewModel;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\View;
@@ -24,6 +24,6 @@ class AppServiceProvider extends ServiceProvider
         Blade::directive('kst', fn (string $expr) => "<?php echo e(($expr)?->copy()->tz(config('caudexbid.display_timezone'))->format('Y-m-d H:i') ?? '—'); ?>");
 
         // @money($montant) : prix formaté en dollars (« 1 250 $ »), tiret si vide. Voir Money::format().
-        Blade::directive('money', fn (string $expr) => "<?php echo e(\\App\\Shared\\Support\\Money::format($expr)); ?>");
+        Blade::directive('money', fn (string $expr) => "<?php echo e(\\App\\_Shared\\Support\\Money::format($expr)); ?>");
     }
 }

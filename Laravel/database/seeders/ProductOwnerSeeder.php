@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Modules\Product\Models\ProductOwner;
+use App\Domain\Product\Models\ProductOwner;
 use Illuminate\Database\Seeder;
 
 class ProductOwnerSeeder extends Seeder

@@ -1,12 +1,12 @@
 <?php
 
-use App\Modules\Product\Actions\CloseExpiredAuctions\CloseExpiredAuctionsAction;
-use App\Modules\Product\Actions\CloseExpiredAuctions\CloseExpiredAuctionsValidation;
-use App\Modules\Product\Actions\RelistProducts\RelistProductsAction;
-use App\Modules\Product\Actions\RelistProducts\RelistProductsValidation;
-use App\Modules\Product\_ProductPlant\Actions\FillPlantImages\FillPlantImagesAction;
-use App\Modules\Product\_ProductPlant\Actions\FillPlantImages\FillPlantImagesValidation;
-use App\Shared\Exceptions\BusinessRuleException;
+use App\Domain\Product\Actions\CloseExpiredAuctions\CloseExpiredAuctionsAction;
+use App\Domain\Product\Actions\CloseExpiredAuctions\CloseExpiredAuctionsValidation;
+use App\Domain\Product\Actions\RelistProducts\RelistProductsAction;
+use App\Domain\Product\Actions\RelistProducts\RelistProductsValidation;
+use App\Domain\Product\_ProductPlant\Actions\FillPlantImages\FillPlantImagesAction;
+use App\Domain\Product\_ProductPlant\Actions\FillPlantImages\FillPlantImagesValidation;
+use App\_Shared\Exceptions\BusinessRuleException;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Schedule;

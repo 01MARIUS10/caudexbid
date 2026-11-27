@@ -43,4 +43,6 @@ return [
     'send_message' => 'Envoyer un message (demande de statut de membre régulier, enregistrement, etc.)',
     'send_message_hint' => 'Choisissez un membre premium pour lui écrire.',
     'no_premium' => 'Aucun membre premium pour le moment.',
+    // Membre général : liste des lots seulement, pas de fiche.
+    'detail_reserved' => 'Le détail des lots est réservé aux membres réguliers et premium. Pour y accéder, demandez le statut de membre régulier à un membre premium (liste en bas de page).',
 ];
