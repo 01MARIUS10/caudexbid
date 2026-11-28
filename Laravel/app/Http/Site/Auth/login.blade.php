@@ -28,6 +28,8 @@
             </label>
             <button class="btn w-full justify-center">Se connecter</button>
         </form>
+
+        <p class="mt-5 text-center text-sm text-stone-500">Pas encore membre ? <a href="{{ route('site.register') }}" class="link">Créer un compte</a></p>
     </div>
 </body>
 </html>

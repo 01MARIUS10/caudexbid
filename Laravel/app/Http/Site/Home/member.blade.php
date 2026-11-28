@@ -11,6 +11,17 @@
         @endif
     </header>
 
+    {{-- Bienvenue après l'inscription (AuthController::register). --}}
+    @if (session('registered'))
+        <div role="status" class="mb-6 flex items-start gap-3 rounded-xl bg-emerald-50 px-4 py-3.5 text-sm text-emerald-900 ring-1 ring-emerald-200">
+            <svg viewBox="0 0 24 24" class="mt-0.5 size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            <div>
+                <p class="font-medium">{{ session('registered') }}</p>
+                <p class="mt-0.5 text-emerald-800/80">{{ __('register.welcome_hint') }}</p>
+            </div>
+        </div>
+    @endif
+
     @if (session('status'))
         <p role="status" class="mb-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">{{ session('status') }}</p>
     @elseif (! $detail_visible && $products)

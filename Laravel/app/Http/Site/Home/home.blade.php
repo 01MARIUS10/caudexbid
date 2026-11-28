@@ -23,6 +23,10 @@
                         <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
                         {{ __('home.login') }}
                     </a>
+                    <a href="{{ route('site.register') }}" class="btn-secondary justify-center md:py-2.5">
+                        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+                        {{ __('register.cta') }}
+                    </a>
                 </nav>
 
                 <p class="hidden text-sm leading-relaxed text-stone-500 md:block">{{ __('home.tagline') }}</p>
@@ -41,6 +45,7 @@
                         <h1 class="font-display text-3xl leading-tight tracking-tight text-stone-900 md:text-5xl">{{ __('home.heading') }}</h1>
                     </div>
                     <p class="max-w-xl text-sm leading-relaxed text-stone-500">{{ __('home.intro') }}</p>
+                    <p class="text-sm text-stone-600">{{ __('register.no_account') }} <a href="{{ route('site.register') }}" class="link">{{ __('register.cta') }} →</a></p>
                 </header>
 
                 {{-- 20 photos maximum, sans aucune information sur les plantes. --}}

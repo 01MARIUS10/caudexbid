@@ -35,13 +35,16 @@
 - Le choix est mémorisé pendant la session.
 - Réf. : CdC §1 · `Http/Middleware/SetLocale.php`, `lang/{en,ja,zh,ko,fr}`.
 
-### US-SITE-G-04 — M'inscrire ⬜ (site) / ✅ (API)
+### US-SITE-G-04 — M'inscrire ✅
 **En tant que** visiteur, **je veux** créer un compte **afin de** accéder aux lots.
 - Champs : identifiant\*, mot de passe\*, coordonnées\*, **identifiant du parrain\*** (doit être un membre premium),
   **nationalité** : Chine / Japon / Corée / Madagascar / Autre.
 - L'inscription crée un compte de **grade G**.
-- ⬜ Ni lien ni formulaire d'inscription sur le site pour l'instant ; l'API `POST /api/auth/register` existe.
-- Réf. : CdC §1, §6, « Ajouts » · `Domain/User/_UserAuth/Actions/Register`.
+- Site : page `/inscription` (bouton « Créer un compte » sur l'accueil, lien sur `/login`), traduite dans les 5 langues ;
+  après l'inscription, le membre est connecté et arrive sur l'écran membre avec un message de bienvenue.
+- API : `POST /api/auth/register`.
+- Réf. : CdC §1, §6, « Ajouts » · `Domain/User/_UserAuth/Actions/Register` · `Http/Site/Auth/register.blade.php`
+  · `tests/Feature/Auth/RegisterTest.php`.
 
 ## 2. Compte
 
